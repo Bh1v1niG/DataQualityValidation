@@ -7,7 +7,7 @@ import pyodbc
 import streamlit as st
 from connections.conn_picker import render_picker
 from utils.db_utils import engine_from_profile
-from utils.metrics_tracker import log_event
+from modules.metrics_tracker import log_event
 
 _ILLEGAL_CHARS_RE = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F]")
 
