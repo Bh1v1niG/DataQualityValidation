@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from utils.metrics_tracker import get_stats, clear_stats
+from modules.metrics_tracker import get_stats, clear_stats
 
 FEATURE_LIST = [
     "📄 File Generator",
