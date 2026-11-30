@@ -5,7 +5,7 @@ import numpy as np
 from io import BytesIO
 import openpyxl
 from openpyxl.styles import PatternFill, Font
-from utils.metrics_tracker import log_event
+from modules.metrics_tracker import log_event
 
 
 def _clean_key_series(series: pd.Series) -> pd.Series:
