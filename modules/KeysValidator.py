@@ -7,7 +7,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font
 from connections.conn_picker import render_picker
 from utils.db_utils import engine_from_profile
-from utils.metrics_tracker import log_event
+from modules.metrics_tracker import log_event
 
 
 def _get_key_cols(engine, schema, table):
