@@ -4,7 +4,7 @@ import openpyxl
 from io import BytesIO
 from openpyxl.styles import PatternFill, Font
 import time
-from utils.metrics_tracker import log_event
+from modules.metrics_tracker import log_event
 
 
 def format_val(v):
