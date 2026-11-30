@@ -6,7 +6,7 @@ from openpyxl.styles import PatternFill, Font, Alignment
 from openpyxl.utils import get_column_letter
 from connections.conn_picker import render_picker
 from utils.db_utils import engine_from_profile
-from utils.metrics_tracker import log_event
+from modules.metrics_tracker import log_event
 
 AGGREGATE_OPTIONS = ["SUM", "AVG", "MIN", "MAX", "COUNT"]
 
