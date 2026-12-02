@@ -9,7 +9,7 @@
     "type": "Synapse",
     "server": "syn-dlr-eda-uat.sql.azuresynapse.net",
     "database": "syndw",
-    "authentication": "ActiveDirectoryInteractive"
+    "authentication": "ActiveDirectoryDeviceCodeFlow"
   },
   "Synapse Prod": {
     "type": "Synapse",
