@@ -4,7 +4,7 @@ import streamlit as st
 from modules import (
     Home, Connections, SchemaValidator, FileGenerator, FileComparator,
     FactMetrics, KeysValidator, ColourFilter, ValidationReportGenerator,
-    MIDFileValidator, AIIntegration, AppStatistics,
+    FileValidator, AIIntegration, AppStatistics,
 )
 from auth import auth
 
@@ -84,7 +84,7 @@ with st.sidebar:
         "🔍  Schema Validator",
         "📄  File Generator",
         "🔄  File Comparator",
-        "📑  MID File Validator",
+        "📑  File Validator",
         "📊  Fact Metric Validator",
         "🔑  Keys Validator",
         "🎨  Colour Record Filter",
@@ -104,7 +104,7 @@ pages = {
     "🔍  Schema Validator":            SchemaValidator,
     "📄  File Generator":              FileGenerator,
     "🔄  File Comparator":             FileComparator,
-    "📑  MID File Validator":          MIDFileValidator,
+    "📑  File Validator":              FileValidator,
     "📊  Fact Metric Validator":       FactMetrics,
     "🔑  Keys Validator":              KeysValidator,
     "🎨  Colour Record Filter":        ColourFilter,
