@@ -10,6 +10,15 @@ from auth import auth
 
 st.set_page_config(page_title="DQ Validation Hub", page_icon="📊", layout="wide")
 
+# ── Global UI scale ─────────────────────────────────────────────────────────
+# 1.0 = Streamlit default. 0.8 looks like browser zoom at 80%, 0.7 like 70%.
+# Scales all text and spacing, so no manual browser zoom is needed.
+UI_SCALE = 0.8
+st.markdown(
+    f"<style>html {{ font-size: {round(16 * UI_SCALE, 1)}px !important; }}</style>",
+    unsafe_allow_html=True,
+)
+
 auth.require_auth()
 
 st.markdown(
