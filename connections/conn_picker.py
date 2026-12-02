@@ -8,14 +8,7 @@ def render_picker(label: str, key: str) -> dict:
         return {}
 
     options = ["— select a profile —"] + list(profiles.keys())
-    col1, col2 = st.columns([4, 1])
-    with col1:
-        selected = st.selectbox(label, options, key=f"picker_{key}")
-    with col2:
-        st.markdown("<div style='padding-top:28px'></div>", unsafe_allow_html=True)
-        if st.button("＋ New", key=f"picker_new_{key}"):
-            st.session_state["goto_connections"] = True
-            st.rerun()
+    selected = st.selectbox(label, options, key=f"picker_{key}")
 
     if selected == "— select a profile —":
         return {}
