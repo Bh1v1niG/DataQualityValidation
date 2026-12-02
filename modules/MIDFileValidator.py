@@ -94,7 +94,7 @@ def is_cell_red(cell):
 
 
 def run():
-    st.title("🔀 Mid File Validator")
+    st.title("🔀 File Validator")
     st.caption(
         "Compare source and reference files with row-level highlight detection and composite keys."
     )
@@ -507,7 +507,7 @@ def run():
         mismatches_count = ws_mis.max_row - 1 if ws_mis.max_row > 1 else 0
 
         log_event(
-            feature="MID File Validator",
+            feature="File Validator",
             duration_sec=elapsed,
             details={
                 "source_file": f1.name,
