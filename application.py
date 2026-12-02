@@ -21,6 +21,42 @@ st.markdown(
 
 auth.require_auth()
 
+# ── Compact layout (applies after login) ────────────────────────────────────
+# Removes the large empty space at the top and tightens headings and spacing,
+# so most screens fit without scrolling.
+st.markdown(
+    """
+    <style>
+    /* page padding */
+    [data-testid="stMainBlockContainer"], .block-container {
+        padding-top: 0.75rem !important;
+        padding-bottom: 1rem !important;
+    }
+    /* Streamlit top bar (Share / menu): keep it, but make it slim */
+    [data-testid="stHeader"] {
+        height: 2.2rem !important;
+        background: transparent !important;
+    }
+    /* sidebar top gap */
+    [data-testid="stSidebarHeader"] {
+        height: 2rem !important;
+        padding: 0.4rem 1rem !important;
+    }
+    [data-testid="stSidebarUserContent"] {
+        padding-top: 0.25rem !important;
+    }
+    /* headings */
+    h1 { font-size: 1.8rem !important; padding: 0 0 0.4rem 0 !important; line-height: 1.2 !important; }
+    h2 { font-size: 1.4rem !important; padding: 0.4rem 0 0.3rem 0 !important; }
+    h3 { font-size: 1.15rem !important; padding: 0.3rem 0 0.2rem 0 !important; }
+    /* spacing between elements */
+    [data-testid="stVerticalBlock"] { gap: 0.6rem !important; }
+    hr { margin: 0.6rem 0 !important; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.markdown(
     """
     <style>
@@ -29,7 +65,7 @@ st.markdown(
         gap: 0.65rem;
     }
     .user-badge {
-        min-height: 2.55rem;
+        min-height: 2.1rem;
         display: flex;
         align-items: center;
         justify-content: flex-end;
@@ -50,7 +86,7 @@ st.markdown(
         justify-content: flex-end;
     }
     .st-key-user-header [data-testid="stBaseButton-secondary"] {
-        min-height: 2.55rem;
+        min-height: 2.1rem;
         padding: 0.35rem 1rem;
         border: 1px solid #12636a;
         border-radius: 9px;
