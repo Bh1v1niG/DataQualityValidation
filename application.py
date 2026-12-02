@@ -4,7 +4,7 @@ import streamlit as st
 from modules import (
     Home, Connections, SchemaValidator, FileGenerator, FileComparator,
     FactMetrics, KeysValidator, ColourFilter, ValidationReportGenerator,
-    FileValidator, AIIntegration, AppStatistics,
+    MIDFileValidator, AIIntegration, AppStatistics,
 )
 from auth import auth
 
