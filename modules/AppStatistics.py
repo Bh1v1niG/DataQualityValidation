@@ -30,9 +30,11 @@ def run():
 
     top_col1, top_col2 = st.columns([6, 1])
     with top_col2:
-        if st.button("🗑️ Clear Logs", help="Reset all saved execution logs"):
-            clear_stats()
-            st.rerun()
+        # Only admins can clear the execution logs
+        if st.session_state.get("role") == "admin":
+            if st.button("🗑️ Clear Logs", help="Reset all saved execution logs"):
+                clear_stats()
+                st.rerun()
 
     if not stats:
         st.info("No statistics captured yet. Run validations in any tool to view metrics here.", icon="📊")
