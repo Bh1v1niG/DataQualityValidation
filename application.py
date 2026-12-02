@@ -104,7 +104,7 @@ pages = {
     "🔍  Schema Validator":            SchemaValidator,
     "📄  File Generator":              FileGenerator,
     "🔄  File Comparator":             FileComparator,
-    "📑  File Validator":              FileValidator,
+    "📑  File Validator":              MIDFileValidator,
     "📊  Fact Metric Validator":       FactMetrics,
     "🔑  Keys Validator":              KeysValidator,
     "🎨  Colour Record Filter":        ColourFilter,
