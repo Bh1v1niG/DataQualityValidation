@@ -1,6 +1,6 @@
 {
   "users": {
-    "admin": {"password": "Skytech@1059", "role": "admin"},
+    "admin": {"password": "Skytech@2026", "role": "admin"},
     "demo": {"password": "demo123", "role": "user"},
     "qa": {"password": "qa123", "role": "user"},
     "analyst": {"password": "analyst123", "role": "user"},
