@@ -22,15 +22,14 @@ st.markdown(
 auth.require_auth()
 
 # ── Compact layout (applies after login) ────────────────────────────────────
-# Removes the large empty space at the top and tightens headings and spacing,
-# so most screens fit without scrolling.
+# Slim top bar and tighter headings, but normal spacing between fields/buttons.
 st.markdown(
     """
     <style>
-    /* page padding */
+    /* page padding: leave room for the slim top bar (2.2rem) */
     [data-testid="stMainBlockContainer"], .block-container {
-        padding-top: 0.75rem !important;
-        padding-bottom: 1rem !important;
+        padding-top: 3rem !important;
+        padding-bottom: 1.5rem !important;
     }
     /* Streamlit top bar (Share / menu): keep it, but make it slim */
     [data-testid="stHeader"] {
@@ -45,69 +44,81 @@ st.markdown(
     [data-testid="stSidebarUserContent"] {
         padding-top: 0.25rem !important;
     }
-    /* headings */
-    h1 { font-size: 1.8rem !important; padding: 0 0 0.4rem 0 !important; line-height: 1.2 !important; }
-    h2 { font-size: 1.4rem !important; padding: 0.4rem 0 0.3rem 0 !important; }
-    h3 { font-size: 1.15rem !important; padding: 0.3rem 0 0.2rem 0 !important; }
-    /* spacing between elements */
-    [data-testid="stVerticalBlock"] { gap: 0.6rem !important; }
-    hr { margin: 0.6rem 0 !important; }
+    /* headings: smaller, with clear space above and below */
+    h1 { font-size: 1.8rem !important; padding: 0 0 0.6rem 0 !important; line-height: 1.2 !important; }
+    h2 { font-size: 1.4rem !important; padding: 0.9rem 0 0.5rem 0 !important; }
+    h3 { font-size: 1.15rem !important; padding: 0.7rem 0 0.4rem 0 !important; }
+    /* spacing between fields, checkboxes and buttons */
+    [data-testid="stVerticalBlock"] { gap: 1rem !important; }
+    hr { margin: 1rem 0 !important; }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+# ── User name + Logout: sits in the top bar, beside the Share button ───────
+# USER_BAR_RIGHT = distance from the right edge of the screen. Increase it if
+# the box overlaps the Share/menu icons, decrease it to move closer to them.
+USER_BAR_RIGHT = "18rem"
 st.markdown(
-    """
+    f"""
     <style>
-    .st-key-user-header [data-testid="stHorizontalBlock"] {
-        align-items: stretch;
-        gap: 0.65rem;
-    }
-    .user-badge {
-        min-height: 2.1rem;
+    .st-key-user-header {{
+        position: fixed;
+        top: 0.2rem;
+        right: {USER_BAR_RIGHT};
+        width: 15rem;
+        z-index: 1000002;
+    }}
+    .st-key-user-header [data-testid="stHorizontalBlock"] {{
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }}
+    .user-badge {{
+        min-height: 1.9rem;
         display: flex;
         align-items: center;
         justify-content: flex-end;
-        gap: 0.45rem;
+        gap: 0.35rem;
         white-space: nowrap;
         color: #234357;
-        font-size: 0.88rem;
-    }
-    .user-badge strong {
-        font-weight: 700;
-    }
-    .user-badge-role {
-        color: #718695;
-        font-size: 0.8rem;
-    }
-    .st-key-user-header [data-testid="stButton"] {
+        font-size: 0.85rem;
+    }}
+    .user-badge strong {{ font-weight: 700; }}
+    .user-badge-role {{ color: #718695; font-size: 0.78rem; }}
+    .st-key-user-header [data-testid="stButton"] {{
         display: flex;
         justify-content: flex-end;
-    }
-    .st-key-user-header [data-testid="stBaseButton-secondary"] {
-        min-height: 2.1rem;
-        padding: 0.35rem 1rem;
+    }}
+    .st-key-user-header [data-testid="stBaseButton-secondary"] {{
+        min-height: 1.9rem;
+        padding: 0.15rem 0.8rem;
         border: 1px solid #12636a;
         border-radius: 9px;
         color: #ffffff !important;
         background: #12636a !important;
+        font-size: 0.85rem;
         font-weight: 650;
         transition: background 150ms ease, box-shadow 150ms ease;
-    }
-    .st-key-user-header [data-testid="stBaseButton-secondary"]:hover {
+    }}
+    .st-key-user-header [data-testid="stBaseButton-secondary"]:hover {{
         border-color: #0e5057;
         color: #ffffff !important;
         background: #0e5057 !important;
         box-shadow: 0 4px 12px rgba(18, 99, 106, 0.2);
-    }
+    }}
+    /* narrow screens: put it back in the normal page flow */
+    @media (max-width: 900px) {{
+        .st-key-user-header {{ position: static; width: 100%; }}
+    }}
     </style>
     """,
     unsafe_allow_html=True,
 )
 
 with st.container(key="user-header"):
-    header_spacer, user_info, logout_column = st.columns([8, 2.5, 1.3], gap="small")
+    user_info, logout_column = st.columns([1.5, 1], gap="small")
     with user_info:
         username = escape(str(st.session_state.get("username", "")))
         role = escape(str(st.session_state.get("role", "")))
