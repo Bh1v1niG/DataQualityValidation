@@ -28,7 +28,7 @@ st.markdown(
     <style>
     /* page padding: leave room for the slim top bar (2.2rem) */
     [data-testid="stMainBlockContainer"], .block-container {
-        padding-top: 3rem !important;
+        padding-top: 2.6rem !important;
         padding-bottom: 1.5rem !important;
     }
     /* Streamlit top bar (Share / menu): keep it, but make it slim */
@@ -56,81 +56,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ── User name + Logout: sits in the top bar, beside the Share button ───────
-# USER_BAR_RIGHT = distance from the right edge of the screen. Increase it if
-# the box overlaps the Share/menu icons, decrease it to move closer to them.
-USER_BAR_RIGHT = "18rem"
-st.markdown(
-    f"""
-    <style>
-    .st-key-user-header {{
-        position: fixed;
-        top: 0.2rem;
-        right: {USER_BAR_RIGHT};
-        width: 15rem;
-        z-index: 1000002;
-    }}
-    .st-key-user-header [data-testid="stHorizontalBlock"] {{
-        align-items: center;
-        flex-wrap: nowrap;
-        gap: 0.5rem;
-    }}
-    .user-badge {{
-        min-height: 1.9rem;
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 0.35rem;
-        white-space: nowrap;
-        color: #234357;
-        font-size: 0.85rem;
-    }}
-    .user-badge strong {{ font-weight: 700; }}
-    .user-badge-role {{ color: #718695; font-size: 0.78rem; }}
-    .st-key-user-header [data-testid="stButton"] {{
-        display: flex;
-        justify-content: flex-end;
-    }}
-    .st-key-user-header [data-testid="stBaseButton-secondary"] {{
-        min-height: 1.9rem;
-        padding: 0.15rem 0.8rem;
-        border: 1px solid #12636a;
-        border-radius: 9px;
-        color: #ffffff !important;
-        background: #12636a !important;
-        font-size: 0.85rem;
-        font-weight: 650;
-        transition: background 150ms ease, box-shadow 150ms ease;
-    }}
-    .st-key-user-header [data-testid="stBaseButton-secondary"]:hover {{
-        border-color: #0e5057;
-        color: #ffffff !important;
-        background: #0e5057 !important;
-        box-shadow: 0 4px 12px rgba(18, 99, 106, 0.2);
-    }}
-    /* narrow screens: put it back in the normal page flow */
-    @media (max-width: 900px) {{
-        .st-key-user-header {{ position: static; width: 100%; }}
-    }}
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
-with st.container(key="user-header"):
-    user_info, logout_column = st.columns([1.5, 1], gap="small")
-    with user_info:
-        username = escape(str(st.session_state.get("username", "")))
-        role = escape(str(st.session_state.get("role", "")))
-        st.markdown(
-            f'<div class="user-badge"><strong>{username}</strong>'
-            f'<span class="user-badge-role">· {role}</span></div>',
-            unsafe_allow_html=True,
-        )
-    with logout_column:
-        if st.button("Logout", use_container_width=True, key="logout"):
-            auth.logout()
-
 with st.sidebar:
     st.markdown('<div class="sidebar-logo"><span class="dot"></span>DQ Validation Hub</div>', unsafe_allow_html=True)
     nav_options = [
@@ -152,6 +77,50 @@ with st.sidebar:
         st.session_state["main_navigation"] = "🏠  Home"
 
     page = st.radio("Navigate", nav_options, label_visibility="collapsed", key="main_navigation")
+
+    # ── Signed-in user + Logout (left panel, under the menu) ───────────────
+    st.markdown(
+        """
+        <style>
+        .sidebar-user {
+            margin: 0.4rem 0 0.4rem 0;
+            padding: 0.6rem 0 0 0;
+            border-top: 1px solid #d9e2e8;
+            color: #234357;
+            font-size: 0.85rem;
+        }
+        .sidebar-user strong { font-weight: 700; }
+        .sidebar-user-role { color: #718695; font-size: 0.78rem; }
+        .st-key-logout button {
+            min-height: 2rem;
+            padding: 0.2rem 0.9rem;
+            border: 1px solid #12636a;
+            border-radius: 9px;
+            color: #ffffff !important;
+            background: #12636a !important;
+            font-size: 0.85rem;
+            font-weight: 650;
+            transition: background 150ms ease, box-shadow 150ms ease;
+        }
+        .st-key-logout button:hover {
+            border-color: #0e5057;
+            color: #ffffff !important;
+            background: #0e5057 !important;
+            box-shadow: 0 4px 12px rgba(18, 99, 106, 0.2);
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    username = escape(str(st.session_state.get("username", "")))
+    role = escape(str(st.session_state.get("role", "")))
+    st.markdown(
+        f'<div class="sidebar-user"><strong>{username}</strong> '
+        f'<span class="sidebar-user-role">· {role}</span></div>',
+        unsafe_allow_html=True,
+    )
+    if st.button("Logout", use_container_width=True, key="logout"):
+        auth.logout()
 
 pages = {
     "🏠  Home":                        Home,
