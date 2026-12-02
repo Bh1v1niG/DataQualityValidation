@@ -79,7 +79,7 @@ with st.sidebar:
     st.markdown('<div class="sidebar-logo"><span class="dot"></span>DQ Validation Hub</div>', unsafe_allow_html=True)
     nav_options = [
         "🏠  Home",
-        "🤖  AI DQ Orchestrator",
+        "🤖  AI DQ Orchestrator (Work In Progress)",
         "📋  Validation Report Generator",
         "🔍  Schema Validator",
         "📄  File Generator",
@@ -99,7 +99,7 @@ with st.sidebar:
 
 pages = {
     "🏠  Home":                        Home,
-    "🤖  AI DQ Orchestrator":          AIIntegration,
+    "🤖  AI DQ Orchestrator (Work In Progress)":          AIIntegration,
     "📋  Validation Report Generator": ValidationReportGenerator,
     "🔍  Schema Validator":            SchemaValidator,
     "📄  File Generator":              FileGenerator,
