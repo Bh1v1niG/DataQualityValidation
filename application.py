@@ -56,6 +56,19 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# ── Admin-only: hide Streamlit's toolbar (Share, Deploy, menu) for everyone else ──
+if st.session_state.get("role") != "admin":
+    st.markdown(
+        """
+        <style>
+        [data-testid="stToolbar"],
+        [data-testid="stAppDeployButton"],
+        [data-testid="stMainMenu"] { display: none !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
 with st.sidebar:
     st.markdown('<div class="sidebar-logo"><span class="dot"></span>DQ Validation Hub</div>', unsafe_allow_html=True)
     nav_options = [
